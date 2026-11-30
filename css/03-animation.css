@@ -25,9 +25,23 @@
 
 .forgo {
     background-color: #e67e22;
+    animation-name: forgas;
+    animation-duration: 3s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
     /* TODO: 2. lépés – rátesszük az elemre
        animation-name, animation-duration,
        animation-timing-function, animation-iteration-count */
+}
+
+@keyframes forgas{
+    from{
+        transform: rotate(0deg);
+    }
+
+    to{
+        transform: rotate(360deg);
+    }
 }
 
 
@@ -37,7 +51,16 @@
 
 .lukteto {
     background-color: #e94e77;
+    animation-name: luktetes;
+    animation-duration: 1.5s;
+    animation-iteration-count: infinite;
     /* TODO: animation (rövid írásmóddal, egy sorban) */
+}
+
+@keyframes luktetes {
+    0%{ transform: scale(1); }
+    50% { transform: scale(1.3);}
+    100%{ transform: scale(1); }
 }
 
 
@@ -51,18 +74,27 @@
 
 /* TODO: @keyframes csuszas (0-ról 250px-re jobbra) */
 
+@keyframes csuszas{
+    from{transform: translateX(0px) ;}
+    to{transform: translateX(250px);}
+}
+
 .csuszo {
     font-size: 13px;
+    animation: csuszas 2s infinite;
     /* TODO: animation – mindkét doboz ugyanazt kapja */
 }
 
+
 .normal {
     background-color: #95a5a6;
+    animation-direction: normal;
     /* TODO: animation-direction */
 }
 
 .oda-vissza {
     background-color: #27ae60;
+    animation-direction: alternate;
     /* TODO: animation-direction */
 }
 
@@ -72,22 +104,35 @@
 /* a) Beúszó cím */
 /* TODO: @keyframes beuszas (balról be + előtűnés) */
 
+@keyframes beuszas{
+    from{transform: translateX(-200px); opacity: 0;}
+    to{transform: translateX(0px); opacity: 1;}
+}
+
 .beuszo-cim {
     /* TODO: animation – egyszer fut le, és a végén ott marad */
+    animation: beuszas 1s ease-out;
 }
 
 /* b) Elhalványuló dobozok */
 /* TODO: @keyframes halvanyulas (opacity 1 → 0.2) */
 
+@keyframes halvanyulas{
+    from{opacity: 1;}
+    to{opacity: 0.2;}
+}
+
 .elhalvanyul-rossz {
     font-size: 13px;
     background-color: #e74c3c;
+    animation: halvanyulas 2s 1s;
     /* TODO: animation forwards NÉLKÜL */
 }
 
 .elhalvanyul-jo {
     font-size: 13px;
     background-color: #27ae60;
+    animation: halvanyulas 2s 1s forwards;
     /* TODO: animation forwards-szal */
 }
 
